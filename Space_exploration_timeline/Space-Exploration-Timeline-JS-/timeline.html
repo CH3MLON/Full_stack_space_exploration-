@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Exploration Timeline — Key Milestones</title>
+    <meta name="description" content="An interactive vertical timeline showcasing key milestones in space exploration — from Sputnik 1 to Artemis." />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Times New Roman"', 'Georgia', 'Palatino', 'serif'],
+            },
+            colors: {
+              space: {
+                950: '#050508',
+                900: '#0a0a12',
+                800: '#12101f',
+                700: '#1a1530',
+                600: '#251d45',
+                violet: '#8b5cf6',
+                lavender: '#c4b5fd',
+              }
+            }
+          },
+        },
+      };
+    </script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body class="font-serif antialiased">
+
+    <!-- Nebula glow layer -->
+    <div class="nebula-glow"></div>
+
+    <!-- User Session Bar -->
+    <div id="userBar" class="hidden fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="text-sm tracking-widest text-violet-300">
+            <span>Welcome, </span>
+            <span id="userNameDisplay" class="font-bold text-white uppercase">Explorer</span>
+        </div>
+        <button id="logoutBtn" class="text-xs uppercase tracking-widest px-4 py-2 rounded border border-white/20 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
+            End Session
+        </button>
+    </div>
+
+    <!-- ====== Hero Header ====== -->
+    <header class="relative z-10 pt-20 pb-14 text-center px-4">
+        <p class="uppercase tracking-[0.4em] text-[11px] font-semibold mb-6 text-violet-300/70" id="heroSubtitle">
+            ✦ Journey Through The Cosmos ✦
+        </p>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight" id="heroTitle">
+            <span class="header-gradient">
+                Space Exploration
+            </span>
+            <br />
+            <span class="text-white/85">Timeline</span>
+        </h1>
+        <p class="mt-6 text-gray-400 max-w-xl mx-auto text-base md:text-lg leading-relaxed" id="heroDesc">
+            From the launch of Sputnik&nbsp;1 to the Artemis programme, explore the milestones
+            that defined humanity's reach beyond Earth.
+        </p>
+        <!-- Scroll hint -->
+        <div class="mt-12 flex flex-col items-center gap-1 text-gray-500 text-xs" id="scrollHint">
+            <span class="tracking-widest uppercase text-[10px]">Scroll to explore</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- ====== Timeline Mount Point ====== -->
+    <main id="app" class="relative z-10 max-w-5xl mx-auto px-4 pb-32"></main>
+
+    <!-- ====== Footer ====== -->
+    <footer class="relative z-10 text-center py-12 text-gray-600 text-xs tracking-widest uppercase">
+        Built with 🤍 &middot; Space Exploration Timeline
+    </footer>
+
+    <!-- ====== Scripts (dependency order) ====== -->
+    <script src="data/timelineData.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="core/timelineService.js"></script>
+    <script src="ui/eventCardComponent.js"></script>
+    <script src="ui/timelineComponent.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

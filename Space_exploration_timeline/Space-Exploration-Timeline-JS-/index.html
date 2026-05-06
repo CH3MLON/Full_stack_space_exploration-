@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Space Exploration Timeline</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Times New Roman"', 'Georgia', 'Palatino', 'serif'],
+            },
+            colors: {
+              space: {
+                950: '#050508',
+                violet: '#8b5cf6',
+                lavender: '#c4b5fd',
+              }
+            }
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom styles for starfield background -->
+    <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body class="font-serif antialiased min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <!-- Nebula glow layer -->
+    <div class="nebula-glow"></div>
+
+    <!-- Login Container -->
+    <main class="relative z-10 w-full max-w-md p-8 md:p-10 rounded-2xl shadow-2xl backdrop-blur-md bg-white/5 border border-white/10 mx-4" style="border-top: 3px solid rgba(139, 92, 246, 0.7);">
+        
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-violet-500/20 text-3xl shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                🚀
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">
+                Welcome Explorer
+            </h1>
+            <p class="text-gray-400 text-sm">Sign in to access the timeline archive.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-6">
+            <!-- Error / Success Message Box -->
+            <div id="messageBox" class="hidden text-sm p-3 rounded-lg text-center font-semibold"></div>
+
+            <div>
+                <label for="username" class="block text-sm font-semibold text-gray-300 mb-2 uppercase tracking-widest text-[10px]">Username</label>
+                <input type="text" id="username" required
+                    class="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors"
+                    placeholder="Enter your callsign" />
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-300 mb-2 uppercase tracking-widest text-[10px]">Passcode</label>
+                <input type="password" id="password" required
+                    class="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-colors"
+                    placeholder="••••••••" />
+            </div>
+
+            <button type="submit"
+                class="w-full py-3 px-4 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold tracking-wide transition-all duration-300 shadow-[0_4px_14px_0_rgba(139,92,246,0.39)] hover:shadow-[0_6px_20px_rgba(139,92,246,0.23)] hover:-translate-y-0.5">
+                Initiate Launch Sequence
+            </button>
+        </form>
+
+        <p class="text-center mt-6 text-xs text-gray-500">
+            *New users will be automatically registered in the local database.
+        </p>
+    </main>
+
+    <!-- Script for Login Logic -->
+    <script src="login.js"></script>
+</body>
+</html>
